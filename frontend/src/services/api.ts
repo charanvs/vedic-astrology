@@ -1,5 +1,5 @@
 import axios from 'axios'
-import type { AstrologyCalculation, AstrologyConfig, BirthProfile, BirthProfileInput, BirthTimeValidation, DatabaseHealth, DashaConfig, DashaResult, DashaYearConvention, DivisionalChart, DivisionalChartType, DivisionalConfig, GeocodingSuggestion, HealthResponse, KundliReportRequest, Location, LocationInput, MatchingConfig, MatchingReportRequest, MatchingResult, MatchingRole, PagedResult, PanchangConfig, PanchangResult, ReportConfig, ReportLanguage } from '../types/api'
+import type { AstrologyCalculation, AstrologyConfig, BirthProfile, BirthProfileInput, BirthTimeValidation, DatabaseHealth, DashaConfig, DashaResult, DashaYearConvention, DivisionalChart, DivisionalChartType, DivisionalConfig, GeocodingSuggestion, HealthResponse, KundliReadings, KundliReportRequest, Location, LocationInput, MatchingConfig, MatchingReportRequest, MatchingResult, MatchingRole, PagedResult, PanchangConfig, PanchangResult, ReadingLanguage, ReportConfig, ReportLanguage } from '../types/api'
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || import.meta.env.BASE_URL
 export const apiClient = axios.create({ baseURL: apiBaseUrl, timeout: 5000, withCredentials:true, headers: { Accept: 'application/json' } })
 let csrfToken:string|null=null
@@ -54,6 +54,7 @@ export async function calculateProfileMatching(data:{partner_one_profile_id:numb
 export async function getMatchingConfig(){return (await apiClient.get<MatchingConfig>('api/matching/config')).data}
 export async function getDivisionalProfile(profileId:number,chartType:DivisionalChartType,signal?:AbortSignal){return (await apiClient.get<DivisionalChart>(`api/divisional/birth-profiles/${profileId}/${chartType.toLowerCase()}`,{signal,timeout:15000})).data}
 export async function getDivisionalConfig(){return (await apiClient.get<DivisionalConfig>('api/divisional/config')).data}
+export async function getKundliReadings(profileId:number,language:ReadingLanguage){return (await apiClient.get<KundliReadings>(`api/reports/birth-profiles/${profileId}/readings`,{params:{language},timeout:20000})).data}
 export async function getReportConfig(){return (await apiClient.get<ReportConfig>('api/reports/config')).data}
 // PDF requests use responseType 'blob', so error bodies arrive as a Blob; decode them so the real reason is shown.
 export async function decodeBlobError(error:unknown):Promise<never>{if(axios.isAxiosError(error)&&error.response?.data instanceof Blob){try{error.response.data=JSON.parse(await error.response.data.text())}catch{/* not JSON: keep the generic message */}}throw error}

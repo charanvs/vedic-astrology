@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpenText, CalendarDays, CircleDot, FileDown, HeartHandshake, Layers3, Orbit, Save, Sparkles } from 'lucide-react'
+import { ArrowRight, BookOpenText, Library, CalendarDays, CircleDot, FileDown, HeartHandshake, Layers3, Orbit, Save, Sparkles } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AppCard } from '../components/common/AppCard'
@@ -7,7 +7,7 @@ import { uiText } from '../constants/ui'
 import { getBirthProfiles } from '../services/api'
 import type { BirthProfile } from '../types/api'
 
-const features=[['Birth Profile','Create accurate birth details for a Kundli.','/kundli',CircleDot,'Available'],['Daily Panchang','Traditional daily calendar concepts.','/panchang',CalendarDays,'Available'],['Planetary Positions','Sidereal position workspace.','/planets',Orbit,'Available'],['Dasha Analysis','Vimshottari period exploration.','/dasha',BookOpenText,'Available'],['Kundli Matching','Chart compatibility workspace.','/matching',HeartHandshake,'Available'],['Divisional Charts','Navamsha D9 and Dashamsha D10 workspace.','/divisional-charts',Layers3,'Available'],['PDF Reports','Multilingual Kundli and matching reports.','/reports',FileDown,'Available'],['Saved Birth Profiles','Review and edit stored profiles.','/saved-charts',Save,'Available']] as const
+const features=[['Birth Profile','Create accurate birth details for a Kundli.','/kundli',CircleDot,'Available'],['Daily Panchang','Traditional daily calendar concepts.','/panchang',CalendarDays,'Available'],['Planetary Positions','Sidereal position workspace.','/planets',Orbit,'Available'],['Dasha Analysis','Vimshottari period exploration.','/dasha',BookOpenText,'Available'],['Kundli Matching','Chart compatibility workspace.','/matching',HeartHandshake,'Available'],['Divisional Charts','Navamsha D9 and Dashamsha D10 workspace.','/divisional-charts',Layers3,'Available'],['Classical Texts','Ten foundational Jyotish books, with free public-domain copies where they exist.','/classical-texts',Library,'Available'],['PDF Reports','Multilingual Kundli and matching reports.','/reports',FileDown,'Available'],['Saved Birth Profiles','Review and edit stored profiles.','/saved-charts',Save,'Available']] as const
 const education=[['What is Janam Kundli?','A traditional birth chart mapping planetary positions for the recorded date, time and place.'],['What is Panchang?','A traditional Hindu almanac describing calendar elements such as tithi, vara and nakshatra.'],['Why accurate birth data matters','Future astronomical calculations require the original local time, verified coordinates and historical IANA timezone rules.']]
 
 export function DashboardPage(){const [profiles,setProfiles]=useState<BirthProfile[]|null>(null),[failed,setFailed]=useState(false);useEffect(()=>{getBirthProfiles(4).then(setProfiles).catch(()=>setFailed(true))},[]);return <div className="space-y-10">

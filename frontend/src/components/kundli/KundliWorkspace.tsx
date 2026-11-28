@@ -9,6 +9,7 @@ import { NorthIndianKundli } from './NorthIndianKundli'
 import { transformKundliData } from './transformKundliData'
 import type { KundliDisplayMode } from './kundliTypes'
 import { exportKundliSvg } from './exportKundliSvg'
+import { ClassicalReadings } from './ClassicalReadings'
 
 export function KundliWorkspace({ profile }: { profile: BirthProfile }) {
   const [result, setResult] = useState<AstrologyCalculation>()
@@ -66,6 +67,7 @@ export function KundliWorkspace({ profile }: { profile: BirthProfile }) {
       </div>
     </AppCard>
     <AppCard className="overflow-hidden"><div className="overflow-x-auto"><table className="w-full min-w-[860px] text-left text-sm"><caption className="sr-only">Kundli planetary positions</caption><thead className="bg-[var(--soft)]"><tr>{['Graha', 'Rashi', 'Longitude', 'Degree in Rashi', 'Nakshatra', 'Pada', 'House', 'Motion'].map((label) => <th key={label} className="px-4 py-3">{label}</th>)}</tr></thead><tbody>{chart.planets.map((item) => <tr key={item.identifier} tabIndex={0} aria-selected={selectedPlanet === item.identifier} onClick={() => selectPlanet(item.identifier)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectPlanet(item.identifier) } }} className={`cursor-pointer border-t border-[var(--border)] ${selectedPlanet === item.identifier ? 'bg-[var(--primary-soft)]' : 'hover:bg-[var(--soft)]'}`}><td className="px-4 py-3 font-bold">{item.english_name}<span className="block text-xs font-normal text-[var(--muted)]">{item.sanskrit_name}</span></td><td className="px-4 py-3">{item.rashi.name}</td><td className="px-4 py-3 tabular-nums">{item.longitude_formatted}</td><td className="px-4 py-3 tabular-nums">{item.rashi.longitude_within.toFixed(6)}°</td><td className="px-4 py-3">{item.nakshatra.name}</td><td className="px-4 py-3">{item.nakshatra.pada}</td><td className="px-4 py-3">{item.house}</td><td className="px-4 py-3 capitalize">{item.motion}{item.retrograde ? ' (R)' : ''}</td></tr>)}</tbody></table></div></AppCard>
-    <p className="text-sm text-[var(--muted)]">Astronomical calculations use Swiss Ephemeris with Lahiri ayanamsa. This chart provides positions only, not predictive interpretation.</p>
+    <p className="text-sm text-[var(--muted)]">Astronomical calculations use Swiss Ephemeris with Lahiri ayanamsa. Traditional readings follow below.</p>
+    <ClassicalReadings profileId={profile.id} />
   </section>
 }

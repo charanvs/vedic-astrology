@@ -2,6 +2,11 @@
 
 Each reading is selected deterministically from app/reports/interpretations/<lang>.json
 using the engine's stable identifiers, so the text can never contradict the chart.
+
+Readings with a classical source follow Varahamihira: Brihat Jataka for the Lagna (Satyacharya, as
+quoted in its notes), Moon sign, birth Nakshatra, planets in houses and the periods of the Sun to
+Saturn; Brihat Samhita for the transits of Jupiter and Saturn. Their chapter/verse references live in
+interpretations/classical.json, which is shared by all languages and must cover every one of them.
 """
 import json
 from datetime import datetime
@@ -9,7 +14,7 @@ from decimal import Decimal
 from functools import lru_cache
 from zoneinfo import ZoneInfo
 from app.reports.config import INTERPRETATION_ROOT, SUPPORTED_LANGUAGES
-from app.reports.localization import MissingTranslationError
+from app.reports.localization import MissingTranslationError, translator
 
 PLANETS = ("sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu")
 HOUSES = tuple(str(number) for number in range(1, 13))
@@ -24,6 +29,7 @@ KOOTAS = ("varna", "vashya", "tara", "yoni", "graha_maitri", "gana", "bhakoot", 
 KOOTA_STATES = ("full", "partial", "none")
 TRANSIT_PLANETS = ("jupiter", "saturn", "rahu")
 GOCHARA_BODIES = ("jupiter", "saturn", "rahu", "ketu")
+CLASSICAL_PLANETS = ("sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn")
 TEMPLATES = {"house_title": ("{planet}", "{house}"), "antardasha_title": ("{maha}", "{antar}"),
     "antardasha_house_template": ("{planet}", "{house}", "{focus}"), "transit_title": ("{planet}", "{sign}", "{house}"),
     "node_transit_title": ("{rahu_sign}", "{rahu_house}", "{ketu_sign}", "{ketu_house}")}
@@ -47,29 +53,112 @@ def readings(language: str) -> dict:
     missing += [f"gochara.{p}.{h}" for p in GOCHARA_BODIES for h in HOUSES if not values.get("gochara", {}).get(p, {}).get(h)]
     missing += [key for key, placeholders in TEMPLATES.items() if not all(p in values.get(key, "") for p in placeholders)]
     if missing: raise MissingTranslationError(f"Missing {language} interpretation entries: {', '.join(missing)}")
+    if "planet_sign_extra" not in values or "planet_house_variants" not in values:
+        raise MissingTranslationError(f"Missing {language} interpretation entries: planet_house_variants, planet_sign_extra")
+    if language != "en":
+        baseline = readings("en")
+        def keys(group: str, data: dict) -> set:
+            if group == "planet_sign_extra": return {(p, s) for p, signs in data[group].items() for s, text in signs.items() if text}
+            return {(p, h, s) for p, houses in data[group].items() for h, signs in houses.items() for s, text in signs.items() if text}
+        for group in ("planet_house_variants", "planet_sign_extra"):
+            missing_keys = keys(group, baseline) - keys(group, values)
+            if missing_keys: raise MissingTranslationError(f"Missing {language} interpretation entries in {group}: {sorted(missing_keys)}")
     return values
+
+
+def _valid_refs(refs, sources) -> bool:
+    if not refs: return False
+    for ref in refs:
+        source = sources.get(ref.get("source"))
+        chapter = source and source["chapters"].get(str(ref.get("chapter")))
+        if not chapter or not 1 <= ref.get("verse", 0) <= chapter["verses"]: return False
+        if not chapter["pages"][0] <= ref.get("page", 0) <= chapter["pages"][1]: return False
+        if "{canvas}" in source["page_url"] and not ref.get("canvas"): return False
+        if ref.get("note") not in (None, "satyacharya"): return False
+    return True
+
+
+CITED_GROUPS = (("lagna", HOUSES), ("moon_rashi", HOUSES), ("nakshatra", tuple(str(n) for n in range(1, 28))),
+    ("mahadasha", CLASSICAL_PLANETS), ("antardasha", CLASSICAL_PLANETS))
+CITED_TRANSITS = ("jupiter", "saturn")
+
+
+@lru_cache(maxsize=1)
+def classical() -> dict:
+    """Varahamihira verse references. Fails closed if any cited reading lacks a valid reference."""
+    values = json.loads((INTERPRETATION_ROOT / "classical.json").read_text(encoding="utf-8"))
+    sources, problems = values["sources"], []
+    for group, keys in CITED_GROUPS:
+        problems += [f"{group}.{k}" for k in keys if not _valid_refs(values.get(group, {}).get(k), sources)]
+    problems += [f"planet_house.{p}.{h}" for p in CLASSICAL_PLANETS for h in HOUSES
+                 if not _valid_refs(values.get("planet_house", {}).get(p, {}).get(h), sources)]
+    problems += [f"planet_sign_extra.{p}.{s}" for p, signs in readings("en")["planet_sign_extra"].items() for s in signs
+                 if not _valid_refs(values.get("planet_sign_extra", {}).get(p, {}).get(s), sources)]
+    problems += [f"gochara.{p}.{h}" for p in CITED_TRANSITS for h in HOUSES
+                 if not _valid_refs(values.get("gochara", {}).get(p, {}).get(h), sources)]
+    if not _valid_refs(values.get("strength"), sources): problems.append("strength")
+    if problems: raise MissingTranslationError(f"Missing or invalid classical references: {', '.join(problems)}")
+    return values
+
+
+def cited(group: str, *keys: str) -> list[dict] | None:
+    """The references for a reading, or None when it is a general traditional reading."""
+    node = classical().get(group)
+    for key in keys: node = node.get(key) if isinstance(node, dict) else None
+    return node or None
+
+
+def classical_source(refs: list[dict] | None, language: str) -> dict | None:
+    """A citation such as "Brihat Jataka 20.6, 20.2", linked to the printed page of the first verse."""
+    if not refs: return None
+    sources, t = classical()["sources"], translator(language)
+    parts: list[tuple[str, list[str]]] = []
+    for ref in refs:
+        number = f"{ref['chapter']}.{ref['verse']}" + (f" ({t('satyacharya_note')})" if ref.get("note") else "")
+        if parts and parts[-1][0] == ref["source"]: parts[-1][1].append(number)
+        else: parts.append((ref["source"], [number]))
+    label = "; ".join(f"{t(sources[source]['label_key'])} {', '.join(numbers)}" for source, numbers in parts)
+    first = refs[0]
+    return {"text_id": first["source"], "label": label, "refs": [dict(ref) for ref in refs],
+        "url": sources[first["source"]]["page_url"].format(page=first["page"], canvas=first.get("canvas", ""))}
+
+
+def house_reading_text(values: dict, planet: str, house: str, lagna_sign: str, planet_sign: str) -> str:
+    """The planet-in-house text, using Brihat Jataka's sign-specific wording where the verse gives one."""
+    text = values["planet_house_variants"].get(planet, {}).get(house, {}).get(lagna_sign) or values["planet_house"][planet][house]
+    extra = values["planet_sign_extra"].get(planet, {}).get(planet_sign)
+    return f"{text} {extra}" if extra else text
 
 
 def build_interpretation(d1: dict, dasha: dict, language: str) -> list[dict]:
     values = readings(language)
     moon = next(planet for planet in d1["planets"] if planet["identifier"] == "moon")
     mahadasha = dasha["current"]["mahadasha"]
+    lagna, moon_sign, nakshatra = str(d1["lagna"]["rashi"]["number"]), str(moon["rashi"]["number"]), str(moon["nakshatra"]["number"])
+    lord = mahadasha["planet_identifier"]
     return [
-        {"label_key": "lagna", **values["lagna"][str(d1["lagna"]["rashi"]["number"])]},
-        {"label_key": "moon_rashi", **values["moon_rashi"][str(moon["rashi"]["number"])]},
-        {"label_key": "birth_nakshatra", **values["nakshatra"][str(moon["nakshatra"]["number"])]},
-        {"label_key": "current_mahadasha", **values["mahadasha"][mahadasha["planet_identifier"]], "period": (mahadasha["start_local"].date(), mahadasha["end_local"].date())},
+        {"label_key": "lagna", **values["lagna"][lagna], "source": classical_source(cited("lagna", lagna), language)},
+        {"label_key": "moon_rashi", **values["moon_rashi"][moon_sign], "source": classical_source(cited("moon_rashi", moon_sign), language)},
+        {"label_key": "birth_nakshatra", **values["nakshatra"][nakshatra], "source": classical_source(cited("nakshatra", nakshatra), language)},
+        {"label_key": "current_mahadasha", **values["mahadasha"][lord], "period": (mahadasha["start_local"].date(), mahadasha["end_local"].date()),
+            "source": classical_source(cited("mahadasha", lord), language)},
     ]
 
 
 def build_house_readings(d1: dict, language: str) -> list[dict]:
     values = readings(language)
     by_planet = {planet["identifier"]: planet for planet in d1["planets"]}
+    lagna_sign = str(d1["lagna"]["rashi"]["number"])
     items = []
     for identifier in PLANETS:
-        house = str(by_planet[identifier]["house"])
+        house, sign = str(by_planet[identifier]["house"]), str(by_planet[identifier]["rashi"]["number"])
         title = values["house_title"].format(planet=values["planet_names"][identifier], house=values["house_ordinals"][house])
-        items.append({"planet": identifier, "house": int(house), "title": title, "text": values["planet_house"][identifier][house]})
+        refs = list(cited("planet_house", identifier, house) or [])
+        if refs and values["planet_sign_extra"].get(identifier, {}).get(sign):
+            refs += [ref for ref in cited("planet_sign_extra", identifier, sign) or [] if ref not in refs]
+        source = classical_source(refs, language)
+        items.append({"planet": identifier, "house": int(house), "title": title,
+            "text": house_reading_text(values, identifier, house, lagna_sign, sign), "source": source})
     return items
 
 
@@ -108,14 +197,16 @@ def build_forecast(d1: dict, dasha: dict, transits: dict, window: tuple[datetime
             focus = values["antardasha_house_template"].format(planet=names[lord], house=ordinals[house], focus=values["house_focus"][house])
             periods.append({"title": values["antardasha_title"].format(maha=names[mahadasha["planet_identifier"]], antar=names[lord]),
                 "start": antardasha["start_local"].date(), "end": antardasha["end_local"].date(),
-                "current": antardasha["start_utc"] <= start < antardasha["end_utc"], "text": f"{values['antardasha'][lord]} {focus}"})
+                "current": antardasha["start_utc"] <= start < antardasha["end_utc"], "text": f"{values['antardasha'][lord]} {focus}",
+                "source": classical_source(cited("antardasha", lord), language)})
     items = []
     for planet in TRANSIT_PLANETS:
         for segment in transits[planet]:
             house = str((segment.sign - moon_sign) % 12 + 1)
             item = {"planet": planet, "sign": segment.sign, "house": int(house),
                 "start": segment.start_utc.astimezone(zone).date(), "end": segment.end_utc.astimezone(zone).date(),
-                "current": segment.start_utc <= start < segment.end_utc}
+                "current": segment.start_utc <= start < segment.end_utc,
+                "source": classical_source(cited("gochara", planet, house), language) if planet in CITED_TRANSITS else None}
             if planet == "rahu":
                 ketu_sign = (segment.sign + 5) % 12 + 1
                 ketu_house = str((ketu_sign - moon_sign) % 12 + 1)

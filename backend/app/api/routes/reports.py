@@ -1,5 +1,6 @@
 import logging
 from importlib.metadata import version
+from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.responses import FileResponse, HTMLResponse
@@ -9,9 +10,12 @@ from app.db.session import get_db
 from app.reports.config import FONT_ROOT, REPORT_VERSION, SUPPORTED_LANGUAGES, SUPPORTED_REPORTS, SUPPORTED_SECTIONS
 from app.reports.generator import FONT_FILES, KundliReportService, PdfRendererUnavailable, ReportGenerationError, pdf_renderer_available
 from app.reports.localization import MissingTranslationError
-from app.reports.schemas import KundliReportRequest, MatchingReportRequest
-from app.core.security import rate_limit, require_csrf
-from app.models import BirthProfile
+from app.reports.schemas import KundliReportRequest, Language, MatchingReportRequest
+from app.reports.calculations import collect_kundli, load_profile
+from app.reports.interpretation import build_house_readings, build_interpretation
+from app.reports.localization import translator
+from app.core.security import current_user, rate_limit, require_csrf
+from app.models import BirthProfile, User
 from sqlalchemy import func, select
 
 router=APIRouter(prefix="/reports",tags=["PDF reports"])
@@ -70,3 +74,18 @@ def report_font(name: str):
     """The bundled Noto fonts (SIL OFL), so printable reports render Hindi and Punjabi correctly."""
     if name not in FONT_FILES: raise HTTPException(404,"Font not found")
     return FileResponse(FONT_ROOT/name,media_type="font/ttf",headers={"Cache-Control":"public, max-age=2592000"})
+
+@router.get("/birth-profiles/{profile_id}/readings")
+def kundli_readings(profile_id: int, request: Request, language: Language = "en", dasha_year_convention: Literal["365.25_day", "360_day_savana"] = "365.25_day", user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """Traditional readings for the Kundli screens: the same text and Brihat Jataka references as the PDF report."""
+    ensure_owned(db, user.id, profile_id); rate_limit(db, request, "readings", 60, 3600, str(user.id))
+    def build():
+        profile = load_profile(db, profile_id)
+        values = collect_kundli(profile, "summary", {"interpretation"}, dasha_year_convention, None)
+        t = translator(language)
+        items = [{**item, "label": t(item["label_key"]), "period": [str(day) for day in item["period"]] if item.get("period") else None}
+                 for item in build_interpretation(values["d1"], values["dasha"], language)]
+        return {"language": language, "items": items, "house_readings": build_house_readings(values["d1"], language),
+            "labels": {key: t(key) for key in ("interpretation", "planets_in_houses", "classical_source", "general_reading",
+                "classical_reading_note", "interpretation_intro", "interpretation_disclaimer")}}
+    return generate(build)

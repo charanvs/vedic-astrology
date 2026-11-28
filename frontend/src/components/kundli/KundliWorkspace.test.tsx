@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as api from '../../services/api'
 import type { BirthProfile } from '../../types/api'
 import { KundliWorkspace } from './KundliWorkspace'
@@ -10,6 +10,7 @@ const location={id:1,city:'Chandigarh',state:'Chandigarh',country:'India',countr
 const profile={id:41,user_id:null,full_name:'Synthetic Profile',gender:null,birth_date:'2000-01-15',birth_time:'10:30:00',birth_time_unknown:false,location_id:1,location,birth_time_utc:'2000-01-15T05:00:00',utc_offset_minutes:330,timezone_resolution_status:'resolved',timezone_fold:null,notes:null,created_at:'2026-01-01T00:00:00',updated_at:'2026-01-01T00:00:00'} satisfies BirthProfile
 
 describe('KundliWorkspace', () => {
+  beforeEach(() => { vi.spyOn(api,'getKundliReadings').mockRejectedValue(new Error('not needed here')) })
   afterEach(() => vi.restoreAllMocks())
 
   it('blocks a full chart when birth time is unknown', () => {

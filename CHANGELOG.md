@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased - 2026-11-28 (classical references)
+
+- Classical Texts page (`/classical-texts`): ten foundational Jyotish works, with links only to translations that are public domain (published 1930 or earlier, and translator dead 60+ years or marked public domain by the holding library) and held by libraries or archives.
+- Moon-sign, birth-Nakshatra and planet-in-house readings (Sun to Saturn) rewritten from Brihat Jataka chapters 16, 17 and 20 in English, Hindi and Punjabi. Each one cites its verse, linked to the page in the public-domain 1905 Iyer translation. Sign-specific verse wording is used where it applies. Uncited readings are labelled as general traditional readings. See `docs/CLASSICAL_REFERENCES.md`.
+- Lagna readings now follow Satyacharya (quoted in the notes to Brihat Jataka 18.20). Mahadasha and Antardasha readings for the Sun to Saturn follow Brihat Jataka 8.12–18. Jupiter and Saturn transit readings follow Brihat Samhita 104.25–45 (Iyer 1884–85, public domain). All are cited in the forecast and on screen. Rahu, Ketu and matching remain general readings, since these texts do not cover them.
+- Classical Texts page now has three tabs:
+  - **Books:** the ten books, as before.
+  - **In this app:** each reading's source and status; which books are cited and why the others are not; parts of the texts deliberately left out (longevity, death, health) or not yet calculated (yogas, aspects, Ashtakavarga).
+  - **Compare:**
+    - the ten books at a glance;
+    - the Nakshatra chapter as it appears in Brihat Jataka 16 and Brihat Samhita 101;
+    - Brihat Jataka dashas compared with Vimshottari;
+    - the summary transit verse (Brihat Samhita 104.4) checked against the detailed verses;
+    - Surya Siddhanta compared with the modern ephemeris;
+    - Parashari and Jaimini compared.
+  - Content lives in `frontend/src/constants/classicalStudy.ts`.
+- Kundli screen: new Traditional Interpretation panel with a language choice (`GET /api/reports/birth-profiles/{id}/readings`). The PDF reports show the same source lines.
+
 ## Unreleased - 2026-11-16 (production readiness)
 
 - Licensed the application under the GNU AGPL v3 or later to use the Swiss Ephemeris Free Edition; footer links to the configured source repository and credits GeoNames (CC BY 4.0).

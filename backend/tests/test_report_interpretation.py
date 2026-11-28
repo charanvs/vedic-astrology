@@ -89,7 +89,9 @@ def test_house_readings_follow_each_planets_calculated_house(language):
     assert [item["planet"] for item in items] == list(PLANETS)
     for item in items:
         assert item["house"] == houses[item["planet"]]
-        assert item["text"] == readings(language)["planet_house"][item["planet"]][str(item["house"])]
+        planet = next(p for p in d1["planets"] if p["identifier"] == item["planet"])
+        assert item["text"] == interpretation.house_reading_text(readings(language), item["planet"], str(item["house"]),
+            str(d1["lagna"]["rashi"]["number"]), str(planet["rashi"]["number"]))
         assert readings(language)["planet_names"][item["planet"]] in item["title"]
         assert readings(language)["house_ordinals"][str(item["house"])] in item["title"]
 

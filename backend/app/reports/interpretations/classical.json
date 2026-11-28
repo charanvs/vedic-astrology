@@ -1,0 +1,1761 @@
+{
+  "_comment": "Verse references for readings taken from Varahamihira. Brihat Jataka: chapter, verse and printed page follow N. Chidambaram Iyer, 2nd edition, Madras 1905. Brihat Samhita: N. Chidambaram Iyer, Madura 1884-85 (canvas = image number in the Wellcome Collection viewer). Both public domain; the translator died in 1892. A ref with \"note\" cites the translator's note after that verse.",
+  "sources": {
+    "brihat-jataka": {
+      "label_key": "brihat_jataka",
+      "translator": "N. Chidambaram Iyer",
+      "year": 1905,
+      "scan": "https://archive.org/details/brihatjataka00varaiala",
+      "page_url": "https://archive.org/details/brihatjataka00varaiala/page/{page}/mode/1up",
+      "chapters": {
+        "8": {
+          "verses": 23,
+          "pages": [
+            80,
+            96
+          ]
+        },
+        "16": {
+          "verses": 14,
+          "pages": [
+            164,
+            168
+          ]
+        },
+        "17": {
+          "verses": 13,
+          "pages": [
+            168,
+            172
+          ]
+        },
+        "20": {
+          "verses": 11,
+          "pages": [
+            189,
+            193
+          ]
+        },
+        "18": {
+          "verses": 20,
+          "pages": [
+            172,
+            183
+          ]
+        }
+      }
+    },
+    "brihat-samhita": {
+      "label_key": "brihat_samhita",
+      "translator": "N. Chidambaram Iyer",
+      "year": 1884,
+      "scan": "https://wellcomecollection.org/works/hzaaf9ak",
+      "page_url": "https://wellcomecollection.org/works/hzaaf9ak/items?canvas={canvas}",
+      "chapters": {
+        "104": {
+          "verses": 64,
+          "pages": [
+            242,
+            254
+          ]
+        }
+      }
+    }
+  },
+  "lagna": {
+    "1": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 18,
+        "verse": 20,
+        "page": 179,
+        "note": "satyacharya"
+      }
+    ],
+    "2": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 18,
+        "verse": 20,
+        "page": 179,
+        "note": "satyacharya"
+      }
+    ],
+    "3": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 18,
+        "verse": 20,
+        "page": 180,
+        "note": "satyacharya"
+      }
+    ],
+    "4": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 18,
+        "verse": 20,
+        "page": 180,
+        "note": "satyacharya"
+      }
+    ],
+    "5": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 18,
+        "verse": 20,
+        "page": 180,
+        "note": "satyacharya"
+      }
+    ],
+    "6": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 18,
+        "verse": 20,
+        "page": 181,
+        "note": "satyacharya"
+      }
+    ],
+    "7": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 18,
+        "verse": 20,
+        "page": 181,
+        "note": "satyacharya"
+      }
+    ],
+    "8": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 18,
+        "verse": 20,
+        "page": 181,
+        "note": "satyacharya"
+      }
+    ],
+    "9": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 18,
+        "verse": 20,
+        "page": 182,
+        "note": "satyacharya"
+      }
+    ],
+    "10": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 18,
+        "verse": 20,
+        "page": 182,
+        "note": "satyacharya"
+      }
+    ],
+    "11": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 18,
+        "verse": 20,
+        "page": 182,
+        "note": "satyacharya"
+      }
+    ],
+    "12": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 18,
+        "verse": 20,
+        "page": 183,
+        "note": "satyacharya"
+      }
+    ]
+  },
+  "moon_rashi": {
+    "1": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 17,
+        "verse": 1,
+        "page": 168
+      }
+    ],
+    "2": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 17,
+        "verse": 2,
+        "page": 168
+      }
+    ],
+    "3": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 17,
+        "verse": 3,
+        "page": 169
+      }
+    ],
+    "4": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 17,
+        "verse": 4,
+        "page": 169
+      }
+    ],
+    "5": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 17,
+        "verse": 5,
+        "page": 169
+      }
+    ],
+    "6": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 17,
+        "verse": 6,
+        "page": 169
+      }
+    ],
+    "7": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 17,
+        "verse": 7,
+        "page": 170
+      }
+    ],
+    "8": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 17,
+        "verse": 8,
+        "page": 170
+      }
+    ],
+    "9": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 17,
+        "verse": 9,
+        "page": 170
+      }
+    ],
+    "10": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 17,
+        "verse": 10,
+        "page": 171
+      }
+    ],
+    "11": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 17,
+        "verse": 11,
+        "page": 171
+      }
+    ],
+    "12": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 17,
+        "verse": 12,
+        "page": 171
+      }
+    ]
+  },
+  "nakshatra": {
+    "1": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 1,
+        "page": 164
+      }
+    ],
+    "2": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 1,
+        "page": 165
+      }
+    ],
+    "3": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 2,
+        "page": 165
+      }
+    ],
+    "4": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 2,
+        "page": 165
+      }
+    ],
+    "5": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 3,
+        "page": 165
+      }
+    ],
+    "6": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 3,
+        "page": 165
+      }
+    ],
+    "7": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 4,
+        "page": 165
+      }
+    ],
+    "8": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 5,
+        "page": 165
+      }
+    ],
+    "9": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 5,
+        "page": 165
+      }
+    ],
+    "10": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 6,
+        "page": 165
+      }
+    ],
+    "11": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 6,
+        "page": 166
+      }
+    ],
+    "12": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 7,
+        "page": 166
+      }
+    ],
+    "13": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 7,
+        "page": 166
+      }
+    ],
+    "14": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 8,
+        "page": 166
+      }
+    ],
+    "15": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 8,
+        "page": 166
+      }
+    ],
+    "16": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 9,
+        "page": 166
+      }
+    ],
+    "17": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 9,
+        "page": 166
+      }
+    ],
+    "18": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 10,
+        "page": 166
+      }
+    ],
+    "19": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 10,
+        "page": 167
+      }
+    ],
+    "20": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 11,
+        "page": 167
+      }
+    ],
+    "21": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 11,
+        "page": 167
+      }
+    ],
+    "22": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 12,
+        "page": 167
+      }
+    ],
+    "23": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 12,
+        "page": 167
+      }
+    ],
+    "24": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 13,
+        "page": 167
+      }
+    ],
+    "25": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 13,
+        "page": 167
+      }
+    ],
+    "26": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 14,
+        "page": 167
+      }
+    ],
+    "27": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 16,
+        "verse": 14,
+        "page": 168
+      }
+    ]
+  },
+  "planet_house": {
+    "sun": {
+      "1": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 1,
+          "page": 189
+        }
+      ],
+      "2": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 1,
+          "page": 189
+        }
+      ],
+      "3": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 2,
+          "page": 189
+        }
+      ],
+      "4": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 2,
+          "page": 189
+        }
+      ],
+      "5": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 2,
+          "page": 189
+        }
+      ],
+      "6": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 2,
+          "page": 189
+        }
+      ],
+      "7": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 3,
+          "page": 190
+        }
+      ],
+      "8": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 3,
+          "page": 190
+        }
+      ],
+      "9": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 3,
+          "page": 190
+        }
+      ],
+      "10": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 3,
+          "page": 190
+        }
+      ],
+      "11": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 3,
+          "page": 190
+        }
+      ],
+      "12": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 3,
+          "page": 190
+        }
+      ]
+    },
+    "moon": {
+      "1": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 4,
+          "page": 190
+        }
+      ],
+      "2": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 4,
+          "page": 190
+        }
+      ],
+      "3": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 4,
+          "page": 190
+        }
+      ],
+      "4": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 4,
+          "page": 190
+        }
+      ],
+      "5": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 4,
+          "page": 190
+        }
+      ],
+      "6": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 4,
+          "page": 190
+        }
+      ],
+      "7": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 5,
+          "page": 191
+        }
+      ],
+      "8": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 5,
+          "page": 191
+        }
+      ],
+      "9": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 5,
+          "page": 191
+        }
+      ],
+      "10": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 5,
+          "page": 191
+        }
+      ],
+      "11": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 5,
+          "page": 191
+        }
+      ],
+      "12": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 5,
+          "page": 191
+        }
+      ]
+    },
+    "mars": {
+      "1": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        }
+      ],
+      "2": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        }
+      ],
+      "3": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 2,
+          "page": 189
+        }
+      ],
+      "4": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 2,
+          "page": 189
+        }
+      ],
+      "5": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 2,
+          "page": 189
+        }
+      ],
+      "6": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 2,
+          "page": 189
+        }
+      ],
+      "7": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 3,
+          "page": 190
+        }
+      ],
+      "8": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 3,
+          "page": 190
+        }
+      ],
+      "9": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        }
+      ],
+      "10": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 3,
+          "page": 190
+        }
+      ],
+      "11": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 3,
+          "page": 190
+        }
+      ],
+      "12": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 3,
+          "page": 190
+        }
+      ]
+    },
+    "mercury": {
+      "1": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        }
+      ],
+      "2": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        }
+      ],
+      "3": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        }
+      ],
+      "4": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        }
+      ],
+      "5": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        }
+      ],
+      "6": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        }
+      ],
+      "7": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        }
+      ],
+      "8": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        }
+      ],
+      "9": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 3,
+          "page": 190
+        }
+      ],
+      "10": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 3,
+          "page": 190
+        }
+      ],
+      "11": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 3,
+          "page": 190
+        }
+      ],
+      "12": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 6,
+          "page": 191
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 3,
+          "page": 190
+        }
+      ]
+    },
+    "jupiter": {
+      "1": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 7,
+          "page": 191
+        }
+      ],
+      "2": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 7,
+          "page": 191
+        }
+      ],
+      "3": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 7,
+          "page": 191
+        }
+      ],
+      "4": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 7,
+          "page": 191
+        }
+      ],
+      "5": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 7,
+          "page": 191
+        }
+      ],
+      "6": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 7,
+          "page": 191
+        }
+      ],
+      "7": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 7,
+          "page": 191
+        }
+      ],
+      "8": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 7,
+          "page": 191
+        }
+      ],
+      "9": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 7,
+          "page": 191
+        }
+      ],
+      "10": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 7,
+          "page": 191
+        }
+      ],
+      "11": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 7,
+          "page": 191
+        }
+      ],
+      "12": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 7,
+          "page": 191
+        }
+      ]
+    },
+    "venus": {
+      "1": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 8,
+          "page": 192
+        }
+      ],
+      "2": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 8,
+          "page": 192
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 7,
+          "page": 191
+        }
+      ],
+      "3": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 8,
+          "page": 192
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 7,
+          "page": 191
+        }
+      ],
+      "4": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 8,
+          "page": 192
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 7,
+          "page": 191
+        }
+      ],
+      "5": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 8,
+          "page": 192
+        }
+      ],
+      "6": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 8,
+          "page": 192
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 7,
+          "page": 191
+        }
+      ],
+      "7": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 8,
+          "page": 192
+        }
+      ],
+      "8": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 8,
+          "page": 192
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 7,
+          "page": 191
+        }
+      ],
+      "9": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 8,
+          "page": 192
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 7,
+          "page": 191
+        }
+      ],
+      "10": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 8,
+          "page": 192
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 7,
+          "page": 191
+        }
+      ],
+      "11": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 8,
+          "page": 192
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 7,
+          "page": 191
+        }
+      ],
+      "12": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 8,
+          "page": 192
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 7,
+          "page": 191
+        }
+      ]
+    },
+    "saturn": {
+      "1": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 9,
+          "page": 192
+        }
+      ],
+      "2": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 9,
+          "page": 192
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 1,
+          "page": 189
+        }
+      ],
+      "3": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 9,
+          "page": 192
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 2,
+          "page": 189
+        }
+      ],
+      "4": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 9,
+          "page": 192
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 2,
+          "page": 189
+        }
+      ],
+      "5": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 9,
+          "page": 192
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 2,
+          "page": 189
+        }
+      ],
+      "6": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 9,
+          "page": 192
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 2,
+          "page": 189
+        }
+      ],
+      "7": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 9,
+          "page": 192
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 3,
+          "page": 190
+        }
+      ],
+      "8": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 9,
+          "page": 192
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 3,
+          "page": 190
+        }
+      ],
+      "9": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 9,
+          "page": 192
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 3,
+          "page": 190
+        }
+      ],
+      "10": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 9,
+          "page": 192
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 3,
+          "page": 190
+        }
+      ],
+      "11": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 9,
+          "page": 192
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 3,
+          "page": 190
+        }
+      ],
+      "12": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 9,
+          "page": 192
+        },
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 3,
+          "page": 190
+        }
+      ]
+    }
+  },
+  "planet_sign_extra": {
+    "venus": {
+      "12": [
+        {
+          "source": "brihat-jataka",
+          "chapter": 20,
+          "verse": 8,
+          "page": 192
+        }
+      ]
+    }
+  },
+  "mahadasha": {
+    "sun": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 8,
+        "verse": 12,
+        "page": 88
+      }
+    ],
+    "moon": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 8,
+        "verse": 13,
+        "page": 89
+      }
+    ],
+    "mars": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 8,
+        "verse": 14,
+        "page": 89
+      }
+    ],
+    "mercury": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 8,
+        "verse": 15,
+        "page": 89
+      }
+    ],
+    "jupiter": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 8,
+        "verse": 16,
+        "page": 89
+      }
+    ],
+    "venus": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 8,
+        "verse": 17,
+        "page": 90
+      }
+    ],
+    "saturn": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 8,
+        "verse": 18,
+        "page": 90
+      }
+    ]
+  },
+  "antardasha": {
+    "sun": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 8,
+        "verse": 12,
+        "page": 88
+      }
+    ],
+    "moon": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 8,
+        "verse": 13,
+        "page": 89
+      }
+    ],
+    "mars": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 8,
+        "verse": 14,
+        "page": 89
+      }
+    ],
+    "mercury": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 8,
+        "verse": 15,
+        "page": 89
+      }
+    ],
+    "jupiter": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 8,
+        "verse": 16,
+        "page": 89
+      }
+    ],
+    "venus": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 8,
+        "verse": 17,
+        "page": 90
+      }
+    ],
+    "saturn": [
+      {
+        "source": "brihat-jataka",
+        "chapter": 8,
+        "verse": 18,
+        "page": 90
+      }
+    ]
+  },
+  "gochara": {
+    "jupiter": {
+      "1": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 25,
+          "page": 247,
+          "canvas": 481
+        }
+      ],
+      "2": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 25,
+          "page": 247,
+          "canvas": 481
+        }
+      ],
+      "3": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 26,
+          "page": 247,
+          "canvas": 481
+        }
+      ],
+      "4": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 26,
+          "page": 247,
+          "canvas": 481
+        }
+      ],
+      "5": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 27,
+          "page": 248,
+          "canvas": 482
+        }
+      ],
+      "6": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 28,
+          "page": 248,
+          "canvas": 482
+        }
+      ],
+      "7": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 29,
+          "page": 248,
+          "canvas": 482
+        }
+      ],
+      "8": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 30,
+          "page": 248,
+          "canvas": 482
+        }
+      ],
+      "9": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 30,
+          "page": 248,
+          "canvas": 482
+        }
+      ],
+      "10": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 31,
+          "page": 248,
+          "canvas": 482
+        }
+      ],
+      "11": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 31,
+          "page": 248,
+          "canvas": 482
+        }
+      ],
+      "12": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 31,
+          "page": 248,
+          "canvas": 482
+        }
+      ]
+    },
+    "saturn": {
+      "1": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 39,
+          "page": 249,
+          "canvas": 483
+        }
+      ],
+      "2": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 40,
+          "page": 250,
+          "canvas": 484
+        }
+      ],
+      "3": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 41,
+          "page": 250,
+          "canvas": 484
+        }
+      ],
+      "4": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 42,
+          "page": 250,
+          "canvas": 484
+        }
+      ],
+      "5": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 43,
+          "page": 250,
+          "canvas": 484
+        }
+      ],
+      "6": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 43,
+          "page": 250,
+          "canvas": 484
+        }
+      ],
+      "7": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 44,
+          "page": 250,
+          "canvas": 484
+        }
+      ],
+      "8": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 44,
+          "page": 250,
+          "canvas": 484
+        }
+      ],
+      "9": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 44,
+          "page": 250,
+          "canvas": 484
+        }
+      ],
+      "10": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 45,
+          "page": 251,
+          "canvas": 485
+        }
+      ],
+      "11": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 45,
+          "page": 251,
+          "canvas": 485
+        }
+      ],
+      "12": [
+        {
+          "source": "brihat-samhita",
+          "chapter": 104,
+          "verse": 45,
+          "page": 251,
+          "canvas": 485
+        }
+      ]
+    }
+  },
+  "strength": [
+    {
+      "source": "brihat-jataka",
+      "chapter": 17,
+      "verse": 13,
+      "page": 171
+    },
+    {
+      "source": "brihat-jataka",
+      "chapter": 20,
+      "verse": 11,
+      "page": 193
+    },
+    {
+      "source": "brihat-jataka",
+      "chapter": 8,
+      "verse": 19,
+      "page": 90
+    },
+    {
+      "source": "brihat-samhita",
+      "chapter": 104,
+      "verse": 46,
+      "page": 251,
+      "canvas": 485
+    },
+    {
+      "source": "brihat-samhita",
+      "chapter": 104,
+      "verse": 53,
+      "page": 252,
+      "canvas": 486
+    }
+  ]
+}
